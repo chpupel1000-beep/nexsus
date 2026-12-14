@@ -34,7 +34,7 @@ public final class NexusClient implements ClientModInitializer {
     private static double previousGamma = 0.5;
     private static boolean gammaWasCaptured;
     private static boolean zoomHeld;
-    private static double previousFov = 70.0;
+    private static int previousFov = 70;
 
     @Override
     public void onInitializeClient() {

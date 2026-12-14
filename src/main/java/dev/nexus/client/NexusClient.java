@@ -83,7 +83,7 @@ public final class NexusClient implements ClientModInitializer {
             zoomHeld = true;
         }
         if (zoomHeld && pressed) {
-            client.options.getFov().setValue(Math.min(previousFov, 30.0));
+             client.options.getFov().setValue(Math.min(previousFov, 30));
         } else if (zoomHeld) {
             client.options.getFov().setValue(previousFov);
             zoomHeld = false;

@@ -4,10 +4,12 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.screen.v1.TitleScreenEvents;
+import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.text.Text;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
 
@@ -28,6 +30,13 @@ public final class NexusClient implements ClientModInitializer {
     public static boolean fullbrightEnabled = false;
     public static boolean zoomEnabled = true;
     public static boolean autoSprintEnabled = false;
+    public static boolean targetIndicator = false;
+    public static boolean cpsEnabled = true;
+    public static boolean hitEffects = false;
+    public static boolean speedEnabled = false;
+    public static boolean playerInfoEnabled = false;
+    public static boolean animationsEnabled = true;
+    public static boolean compactLayout = false;
 
     private static KeyBinding openGuiKey;
     private static KeyBinding zoomKey;
@@ -56,6 +65,13 @@ public final class NexusClient implements ClientModInitializer {
         });
 
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> renderHud(drawContext));
+
+        // Keep the vanilla title screen intact and provide a direct entry to the NEXUS menu.
+        TitleScreenEvents.AFTER_INIT.register((client, titleScreen, scaledWidth, scaledHeight) -> {
+            titleScreen.addDrawableChild(ButtonWidget.builder(Text.literal("NEXUS MENU"), button ->
+                    client.setScreen(new NexusTitleScreen(titleScreen)))
+                .dimensions(scaledWidth / 2 - 100, scaledHeight / 4 + 120, 200, 20).build());
+        });
     }
 
     private static void updateFullbright(MinecraftClient client) {

@@ -25,4 +25,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: NEXUS-Client-1.21.4
-          path: build/libs/*.jar
+          path: build/libs/*[!sources].jar

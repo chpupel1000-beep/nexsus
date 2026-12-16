@@ -4,7 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.fabric.api.client.screen.v1.TitleScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 import net.minecraft.client.MinecraftClient;
@@ -67,7 +67,7 @@ public final class NexusClient implements ClientModInitializer {
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> renderHud(drawContext));
 
         // Keep the vanilla title screen intact and provide a direct entry to the NEXUS menu.
-        TitleScreenEvents.AFTER_INIT.register((client, titleScreen, scaledWidth, scaledHeight) -> {
+        ScreenEvents.AFTER_INIT.register((client, titleScreen, scaledWidth, scaledHeight) -> {
             titleScreen.addDrawableChild(ButtonWidget.builder(Text.literal("NEXUS MENU"), button ->
                     client.setScreen(new NexusTitleScreen(titleScreen)))
                 .dimensions(scaledWidth / 2 - 100, scaledHeight / 4 + 120, 200, 20).build());
